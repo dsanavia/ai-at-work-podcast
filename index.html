@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diego Sanavia Podcast – AI at work</title>
+<meta name="description" content="A two-episode student podcast by Diego Sanavia about how artificial intelligence is changing the way we work.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1b2d; --surface:#172740; --line:#2a3d5c;
+  --ink:#eaf0f8; --muted:#a3b4cb;
+  --human:#ffb547; --ai:#5b9bff; --on-accent:#0f1b2d;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#f2f5fa; --surface:#ffffff; --line:#cfd9e8;
+    --ink:#0f1b2d; --muted:#4a5d78;
+    --human:#c77700; --ai:#1f5fd1; --on-accent:#ffffff;
+  }
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--human);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+
+/* nav */
+header{padding:1.25rem 0}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.brand{font:800 1.05rem var(--display);text-decoration:none;letter-spacing:.01em}
+nav{display:flex;gap:1.5rem}
+nav a{color:var(--muted);text-decoration:none;font-weight:500}
+nav a:hover{color:var(--ink)}
+
+/* hero */
+.hero{padding:clamp(3rem,9vw,7rem) 0 2rem}
+h1{font:800 clamp(3.4rem,13vw,9.5rem)/.92 var(--display);letter-spacing:-.035em}
+h1 .caret{display:inline-block;width:.07em;height:.78em;margin-left:.08em;background:var(--human);vertical-align:-.04em;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lede{max-width:34rem;margin-top:1.75rem;font-size:1.25rem;color:var(--muted)}
+.cta{display:inline-block;margin-top:2rem;padding:.85rem 1.5rem;background:var(--human);color:var(--on-accent);font-weight:500;text-decoration:none;border-radius:999px}
+.cta:hover{filter:brightness(1.08)}
+.wave{display:flex;align-items:center;gap:4px;height:120px;margin-top:3.5rem}
+.wave i{flex:1;height:100%;border-radius:3px;background:var(--c);transform:scaleY(var(--h));animation:pulse var(--d) ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scaleY(calc(var(--h) * .35))}}
+.wave-note{margin-top:.75rem;font-size:.9rem;color:var(--muted);display:flex;justify-content:space-between}
+
+/* sections */
+section{padding:clamp(3rem,7vw,5.5rem) 0;border-top:1px solid var(--line)}
+h2{font:800 clamp(1.9rem,4.5vw,3rem)/1.05 var(--display);letter-spacing:-.02em;margin-bottom:2.5rem}
+
+/* episodes */
+.ep{display:grid;grid-template-columns:5rem 1fr;gap:1.5rem;padding:2rem 0;border-top:1px solid var(--line)}
+.ep:first-of-type{border-top:0;padding-top:0}
+.ep-num{font:800 3.5rem/1 var(--display);color:var(--human)}
+.ep:nth-of-type(2) .ep-num{color:var(--ai)}
+.ep h3{font:800 1.6rem/1.15 var(--display);letter-spacing:-.01em}
+.ep-meta{color:var(--muted);font-size:.95rem;margin:.4rem 0 .9rem}
+.ep p{max-width:42rem}
+.player{display:flex;align-items:center;gap:1rem;margin-top:1.4rem;padding:.8rem 1.1rem;background:var(--surface);border:1px solid var(--line);border-radius:14px;max-width:42rem}
+.play{flex:none;width:3rem;height:3rem;border:0;border-radius:50%;background:var(--human);color:var(--on-accent);cursor:pointer;display:grid;place-items:center}
+.ep:nth-of-type(2) .play{background:var(--ai);color:var(--on-accent)}
+.play svg{width:20px;height:20px;fill:currentColor}
+.play .pause{display:none}
+.player.playing .play .pause{display:block}
+.player.playing .play .start{display:none}
+.bar{flex:1;accent-color:var(--human);min-width:0}
+.ep:nth-of-type(2) .bar{accent-color:var(--ai)}
+.time{font-variant-numeric:tabular-nums;font-size:.9rem;color:var(--muted);white-space:nowrap}
+.player-msg{display:none;color:var(--muted);font-size:.95rem}
+.player.error .bar,.player.error .time{display:none}
+.player.error .player-msg{display:block}
+details{margin-top:1.1rem;max-width:42rem}
+summary{cursor:pointer;font-weight:500;color:var(--muted)}
+summary:hover{color:var(--ink)}
+details p{margin-top:.8rem;color:var(--muted)}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.about p+p{margin-top:1rem}
+.about p{color:var(--muted)}
+.about strong{color:var(--ink);font-weight:500}
+.points{list-style:none;padding:0;display:grid;gap:1.25rem}
+.points li{padding-left:1.25rem;border-left:3px solid var(--ai)}
+.points li:nth-child(odd){border-color:var(--human)}
+.points b{display:block;font:800 1.15rem var(--display)}
+.points span{color:var(--muted)}
+
+footer{padding:2.5rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+
+@media (max-width:720px){
+  .ep{grid-template-columns:1fr;gap:.5rem}
+  .ep-num{font-size:2.5rem}
+  .about{grid-template-columns:1fr;gap:2rem}
+  .wave{height:80px;gap:3px}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .wave i,h1 .caret{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">Diego Sanavia Podcast</a>
+    <nav aria-label="Main">
+      <a href="#episodes">Episodes</a>
+      <a href="#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero wrap">
+    <h1>AI at work<span class="caret" aria-hidden="true"></span></h1>
+    <p class="lede">Two short episodes about how artificial intelligence is changing the way we do our jobs, and what that means for people.</p>
+    <a class="cta" href="#episodes">Listen to episode 1</a>
+    <div class="wave" id="wave" aria-hidden="true"></div>
+    <p class="wave-note" aria-hidden="true"><span>Human voice</span><span>Artificial intelligence</span></p>
+  </div>
+
+  <section id="episodes">
+    <div class="wrap">
+      <h2>Episodes</h2>
+
+      <article class="ep">
+        <div class="ep-num" aria-hidden="true">1</div>
+        <div>
+          <h3>Meet your new coworker</h3>
+          <p class="ep-meta">Episode 1 · about 4 min</p>
+          <p>How AI tools are already part of everyday work: writing, planning, analysing data and answering customers. What they do well, and where they still need a person.</p>
+          <div class="player" data-src="audio/episode-01.mp3">
+            <button class="play" type="button" aria-label="Play episode 1">
+              <svg class="start" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+            </button>
+            <input class="bar" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek episode 1">
+            <span class="time">0:00 / 0:00</span>
+            <span class="player-msg">Audio coming soon.</span>
+            <audio preload="metadata"></audio>
+          </div>
+          <details>
+            <summary>Read the transcript</summary>
+            <p>Transcript coming soon.</p>
+          </details>
+        </div>
+      </article>
+
+      <article class="ep">
+        <div class="ep-num" aria-hidden="true">2</div>
+        <div>
+          <h3>Humans and AI, side by side</h3>
+          <p class="ep-meta">Episode 2 · about 4 min</p>
+          <p>The skills that matter more when machines can do routine tasks, the new jobs that appear, and the questions about trust, privacy and fairness that every workplace has to answer.</p>
+          <div class="player" data-src="audio/episode-02.mp3">
+            <button class="play" type="button" aria-label="Play episode 2">
+              <svg class="start" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+            </button>
+            <input class="bar" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek episode 2">
+            <span class="time">0:00 / 0:00</span>
+            <span class="player-msg">Audio coming soon.</span>
+            <audio preload="metadata"></audio>
+          </div>
+          <details>
+            <summary>Read the transcript</summary>
+            <p>Transcript coming soon.</p>
+          </details>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <h2>About this project</h2>
+        <p><strong>Hi, I’m Diego Sanavia.</strong> I made this podcast as my final project for my English class. The topic is “AI at work”, and I recorded two spoken episodes of three to five minutes each.</p>
+        <p>The goal is to explain a big topic in simple words, using real examples from today’s workplaces.</p>
+      </div>
+      <ul class="points">
+        <li><b>Episode 1</b><span>What AI tools can do for us at work today.</span></li>
+        <li><b>Episode 2</b><span>How people and AI can work together.</span></li>
+        <li><b>Format</b><span>Spoken English, two episodes, 3 to 5 minutes each.</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Diego Sanavia Podcast · AI at work · Final project, <span id="year">2026</span></div>
+</footer>
+
+<script>
+// Hero waveform: bars fade from the human colour to the AI colour
+(function(){
+  var wave=document.getElementById('wave'), n=56;
+  for(var i=0;i<n;i++){
+    var b=document.createElement('i');
+    var env=Math.sin(Math.PI*(i+.5)/n);
+    var h=(.25+.75*Math.abs(Math.sin(i*1.7)*.6+Math.cos(i*.45)*.4))*(.45+.55*env);
+    b.style.setProperty('--h',Math.max(.12,h).toFixed(2));
+    b.style.setProperty('--d',(0.7+(i*37%11)/10).toFixed(2)+'s');
+    b.style.setProperty('--c','color-mix(in srgb, var(--human) '+Math.round(100-i/(n-1)*100)+'%, var(--ai))');
+    b.style.animationDelay=(-(i*53%17)/10)+'s';
+    wave.appendChild(b);
+  }
+  document.getElementById('year').textContent=new Date().getFullYear();
+})();
+
+// Audio players
+(function(){
+  var players=[].slice.call(document.querySelectorAll('.player'));
+  function fmt(s){if(!isFinite(s))return'0:00';var m=Math.floor(s/60),r=Math.floor(s%60);return m+':'+(r<10?'0':'')+r}
+  players.forEach(function(p){
+    var a=p.querySelector('audio'), btn=p.querySelector('.play'),
+        bar=p.querySelector('.bar'), t=p.querySelector('.time');
+    a.src=p.dataset.src;
+    function upd(){t.textContent=fmt(a.currentTime)+' / '+fmt(a.duration)}
+    btn.addEventListener('click',function(){
+      if(a.paused){
+        players.forEach(function(o){var oa=o.querySelector('audio'); if(oa!==a)oa.pause()});
+        a.play();
+      }else a.pause();
+    });
+    a.addEventListener('play',function(){p.classList.add('playing')});
+    a.addEventListener('pause',function(){p.classList.remove('playing')});
+    a.addEventListener('ended',function(){p.classList.remove('playing')});
+    a.addEventListener('loadedmetadata',upd);
+    a.addEventListener('timeupdate',function(){
+      if(a.duration)bar.value=a.currentTime/a.duration*100;
+      upd();
+    });
+    bar.addEventListener('input',function(){
+      if(a.duration)a.currentTime=bar.value/100*a.duration;
+    });
+    a.addEventListener('error',function(){p.classList.add('error')});
+  });
+})();
+</script>
+</body>
+</html>
